@@ -43,8 +43,8 @@ ledger separated by a coral TODAY line, with completed activity muted on a
 tinted band.
 
 Click the **DATE** column header to flip the sort order; the arrow shows
-which way time runs (↑ oldest first, the default — the ledger reads downward
-like a statement — or ↓ newest first). One click sets the order for all three
+which way time runs (↑ oldest first, the default, so the ledger reads downward
+like a statement, or ↓ newest first). One click sets the order for all three
 modes, and your choice is remembered between launches. In Both mode the two
 halves swap sides to match, so the TODAY line always sits mid-timeline and
 the ledger never changes direction partway down.
@@ -94,7 +94,7 @@ period.
   close and due days (from user settings or payment history), then anchoring
   the statement amount on the account balance rolled back to that close date
   (removing activity that posted after it) rather than summing the cycle's
-  charges — a charge dated just before the close but posting after it belongs
+  charges. A charge dated just before the close but posting after it belongs
   on the next statement, which a date-bucketed sum gets wrong. Falls back to
   the card's recurring payment or current balance when history is insufficient
 - Only **checking accounts** are forecasted. Credit card, savings, and
@@ -110,12 +110,12 @@ Download the latest installer for your platform from
 **Platform notes:**
 
 - **macOS**: The `.dmg` is signed with a Developer ID certificate and
-  notarized by Apple, so it opens normally — just drag the app to
+  notarized by Apple, so it opens normally. Just drag the app to
   Applications and launch it.
 - **Windows**: Download `monarch-forecast-windows-setup.exe` and run the
   installer (installs per-user, no admin needed). It isn't code-signed yet, so
   Microsoft Defender SmartScreen shows an "unknown publisher" warning on first
-  run — click **More info → Run anyway**.
+  run. Click **More info → Run anyway**.
 - **Linux**: Make the `.AppImage` executable and run it:
   `chmod +x monarch-forecast-linux.AppImage && ./monarch-forecast-linux.AppImage`.
   It needs FUSE (`sudo apt install libfuse2` on Debian/Ubuntu).
@@ -147,7 +147,7 @@ transactions.
 
 This app uses [`monarchmoneycommunity`](https://pypi.org/project/monarchmoneycommunity/),
 a maintained community fork of
-[hammem/monarchmoney](https://github.com/hammem/monarchmoney) — an unofficial,
+[hammem/monarchmoney](https://github.com/hammem/monarchmoney), an unofficial,
 reverse-engineered API client, since Monarch Money does not offer a public API
 (it imports as `monarchmoney`). MFA is supported.
 
@@ -168,7 +168,7 @@ reverse-engineered API client, since Monarch Money does not offer a public API
 **Sign out** keeps your preferences. The exclusions, overrides, and one-off
 transactions you have built up are your own work, so signing out leaves them
 in place for the next time you sign in. If a sign-out cannot clear the cache
-— a locked database, a read-only disk — the app says so on the login screen
+(a locked database, a read-only disk), the app says so on the login screen
 rather than leaving you to assume the cached balances are gone.
 
 **Erase local data** (in the nav rail, below Sign out) is the action that
@@ -176,8 +176,8 @@ takes everything: keychain credentials, the session token, `cache.db`,
 `preferences.json`, the first-run flag, and any leftover demo-mode files. It
 asks for confirmation, cannot be undone, and signs you out when it finishes.
 Nothing in your Monarch Money account is touched. Demo mode does not offer
-the action — a demo session has no credentials or real data of its own, and
-an action that cannot honour its own promise is worse than an absent one.
+the action: a demo session has no credentials or real data of its own, so
+there is nothing for it to erase.
 
 Your financial data is only sent to Monarch Money's servers. The only
 other outbound request is an update check to the GitHub Releases API on
@@ -223,7 +223,8 @@ dead-code, module-boundary, security, and copy-paste checks plus the full
 test suite on all pull requests.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution and testing
-policy, and [SECURITY.md](SECURITY.md) if you've found a vulnerability.
+policy, and [SECURITY.md](SECURITY.md) if you've found a vulnerability. For
+bugs and feature requests, use [GitHub Issues](https://github.com/rlorenzo/Monarch-Forecast/issues).
 
 ### Demo mode
 
@@ -249,7 +250,7 @@ Building native installers requires Flutter and platform toolchains:
 ```bash
 brew install --cask flutter       # install Flutter SDK
 brew install cocoapods            # required for macOS builds (see note below)
-# --exclude keeps .venv/.git/tests out of the bundle — without it the app
+# --exclude keeps .venv/.git/tests out of the bundle; without it the app
 # balloons by ~55 MB and macOS notarization fails. See packaging/macos/README.md
 # for the full signed + notarized release flow (and Windows/Linux packaging).
 uv run flet build macos \
@@ -337,7 +338,7 @@ vs what happened. Even small reports help.
   `gnome-keyring` or `kwallet`) is running.
 - **"App is damaged" / Gatekeeper warning (macOS)**: Releases are notarized,
   so this shouldn't occur. If it does, the download was likely corrupted or
-  altered — re-download the `.dmg` from GitHub Releases. As a fallback you can
+  altered, so re-download the `.dmg` from GitHub Releases. As a fallback you can
   right-click the app and choose "Open", or allow it in System Settings >
   Privacy & Security.
 - **AppImage won't run (Linux)**: Make sure it's executable
@@ -370,4 +371,4 @@ The same text is shown in the app under **About** in the left nav; the
 
 ## License
 
-MIT. Provided as-is, without warranty of any kind — see [LICENSE](LICENSE).
+MIT. Provided as-is, without warranty of any kind. See [LICENSE](LICENSE).
