@@ -18,7 +18,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "ruff>=0.15.0",
-    "ty>=0.0.29",
+    "ty>=1.0.0",
     "pytest>=8.0",
     "pytest-cov>=6.0",
     "pytest-asyncio>=0.25.0",
@@ -97,7 +97,7 @@ known-first-party = ["src"]
 # `ft.Event[SpecificControl]` rather than the legacy `ft.ControlEvent`.
 # If a new rule starts firing on Flet stub gaps, open a ticket on
 # flet-dev/flet rather than demoting the rule here.
-unresolved-import = "warn"
+import-not-found = "warn"
 
 [tool.ty.environment]
 python-version = "3.12"
